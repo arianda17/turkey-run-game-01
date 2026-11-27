@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turkey Escape — Make the best turkey escape game</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23c89142'/%3E%3C/svg%3E">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #1a1510; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: 'Courier New', monospace; color: #f5e6cc; overflow: hidden; }
+    canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+    #hud { position: fixed; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; z-index: 10; }
+    .hud-left, .hud-right { display: flex; flex-direction: column; gap: 4px; }
+    .hud-item { background: rgba(26, 21, 16, 0.85); border: 2px solid #8b6914; border-radius: 6px; padding: 6px 12px; font-size: 14px; font-weight: bold; text-shadow: 1px 1px 0 #000; }
+    .hud-item .label { color: #d4a542; margin-right: 6px; }
+    .hud-item .value { color: #fff8e7; }
+    .hearts { display: flex; gap: 4px; }
+    .heart { width: 20px; height: 18px; background: #4a3728; border: 2px solid #8b6914; border-radius: 50% 50% 0 0; transform: rotate(-45deg); position: relative; }
+    .heart.full { background: #c0392b; }
+    .heart::before { content: ''; position: absolute; width: 20px; height: 18px; background: inherit; border: inherit; border-radius: inherit; top: -10px; left: 0; transform: rotate(90deg); }
+    .heart.full::before { background: #c0392b; }
+    @media (max-width: 768px) { .hud-item { font-size: 12px; padding: 4px 8px; } .heart { width: 16px; height: 14px; } .heart::before { width: 16px; height: 14px; top: -8px; } }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="hud" hidden>
+    <div class="hud-left">
+      <div class="hud-item"><span class="label">SCORE</span><span class="value" id="score">0</span></div>
+      <div class="hud-item"><span class="label">DIST</span><span class="value" id="distance">0</span>m</div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-item hearts" id="lives">
+        <div class="heart full"></div>
+        <div class="heart full"></div>
+        <div class="heart full"></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
